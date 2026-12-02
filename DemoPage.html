@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML5, CSS3, JavaScript를 직접 살펴보고 연습하는 학습 페이지">
+  <title>웹 기초 실습실</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #64748b;
+      --paper: #f5f7fb;
+      --card: #ffffff;
+      --line: #e4e9f2;
+      --blue: #4668f5;
+      --blue-dark: #3150d5;
+      --mint: #d9f7eb;
+      --shadow: 0 18px 50px rgba(32, 48, 86, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--blue);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 42px;
+      overflow: hidden;
+      margin: 22px 0 64px;
+      padding: clamp(32px, 6vw, 72px);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(147, 235, 203, 0.45), transparent 28%),
+        linear-gradient(135deg, #fff 5%, #eef2ff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #54c99a;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 560px;
+      margin-bottom: 18px;
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .primary-link:hover {
+      transform: translateY(-2px);
+      background: var(--blue-dark);
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 260px;
+      place-items: center;
+    }
+
+    .code-window {
+      z-index: 1;
+      width: min(100%, 350px);
+      padding: 18px;
+      transform: rotate(3deg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      background: #18243a;
+      box-shadow: 0 24px 55px rgba(27, 38, 67, 0.22);
+      color: #dce5f6;
+      font: 13px/1.9 Consolas, "Courier New", monospace;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .window-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff7b78;
+    }
+
+    .window-dots span:nth-child(2) {
+      background: #ffd166;
+    }
+
+    .window-dots span:nth-child(3) {
+      background: #64d99b;
+    }
+
+    .code-pink {
+      color: #ff9ac6;
+    }
+
+    .code-green {
+      color: #a7e8ba;
+    }
+
+    .code-yellow {
+      color: #ffd982;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border: 13px solid rgba(70, 104, 245, 0.13);
+      border-radius: 24px;
+      transform: rotate(24deg);
+    }
+
+    .sparkle-one {
+      top: 8px;
+      right: 6px;
+    }
+
+    .sparkle-two {
+      bottom: 1px;
+      left: 1px;
+      width: 55px;
+      height: 55px;
+      border-color: rgba(84, 201, 154, 0.35);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 4px;
+      font-size: clamp(25px, 4vw, 34px);
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .lesson-card,
+    .practice-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 8px 26px rgba(32, 48, 86, 0.04);
+    }
+
+    .lesson-card {
+      padding: 24px;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 17px;
+      place-items: center;
+      border-radius: 14px;
+      background: #edf0ff;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .lesson-card:nth-child(2) .lesson-icon {
+      background: #e8fbf2;
+      color: #19875c;
+    }
+
+    .lesson-card:nth-child(3) .lesson-icon {
+      background: #fff3df;
+      color: #bb7615;
+    }
+
+    .lesson-card h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .lesson-card p {
+      min-height: 52px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #f1f4f9;
+      color: #506078;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .practice-section {
+      margin: 70px 0;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .practice-card {
+      padding: clamp(22px, 4vw, 32px);
+    }
+
+    .practice-card h3 {
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+
+    .practice-card > p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .counter-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #f5f7ff;
+    }
+
+    .counter-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .counter-number {
+      display: block;
+      color: var(--blue);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .button {
+      min-width: 42px;
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .button:hover {
+      border-color: var(--blue);
+      background: #f6f7ff;
+    }
+
+    .button:focus-visible,
+    .primary-link:focus-visible,
+    .nav-links a:focus-visible {
+      outline: 3px solid rgba(70, 104, 245, 0.35);
+      outline-offset: 3px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .quiz-option:has(input:checked) {
+      border-color: var(--blue);
+      background: #f6f7ff;
+    }
+
+    .quiz-option input {
+      accent-color: var(--blue);
+    }
+
+    .check-button {
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .check-button:hover {
+      border-color: var(--ink);
+      background: #2b3b58;
+    }
+
+    .quiz-result {
+      min-height: 24px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiz-result.success {
+      color: #16835a;
+      font-weight: 700;
+    }
+
+    .quiz-result.error {
+      color: #c44747;
+    }
+
+    .footer {
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 12px;
+      }
+
+      .hero-art {
+        min-height: 220px;
+      }
+
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-card p {
+        min-height: 0;
+      }
+
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .topbar {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 28px 22px;
+        border-radius: 20px;
+      }
+
+      .hero-art {
+        min-height: 190px;
+      }
+
+      .code-window {
+        font-size: 11px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .counter-display {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-shell topbar">
+    <a class="brand" href="#" aria-label="웹 기초 실습실 홈">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>웹 기초 실습실</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#lessons">학습 내용</a>
+      <a href="#practice">직접 해보기</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">웹 개발 첫걸음</p>
+        <h1 id="hero-title">웹페이지의 기본,<br>직접 만들어 봐요.</h1>
+        <p class="hero-copy">
+          HTML로 구조를 만들고, CSS로 꾸미고, JavaScript로 움직임을 더해 보세요.
+          아래 예제를 눌러 보며 웹의 세 가지 기초를 익힐 수 있어요.
+        </p>
+        <a class="primary-link" href="#lessons">학습 시작하기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sparkle sparkle-one"></span>
+        <span class="sparkle sparkle-two"></span>
+        <div class="code-window">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div><span class="code-pink">&lt;h1&gt;</span>안녕하세요!<span class="code-pink">&lt;/h1&gt;</span></div>
+          <div><span class="code-green">.page</span> {</div>
+          <div>&nbsp;&nbsp;color: <span class="code-yellow">#4668f5</span>;</div>
+          <div>}</div>
+          <div><span class="code-pink">button</span>.<span class="code-yellow">onclick</span> = () =&gt; {</div>
+          <div>&nbsp;&nbsp;alert(<span class="code-yellow">'반가워요!'</span>);</div>
+          <div>};</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" aria-labelledby="lessons-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="lessons-title">웹을 만드는 세 가지 재료</h2>
+          <p>각 기술이 어떤 역할을 하는지 알아봐요.</p>
+        </div>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="lesson-icon" aria-hidden="true">&lt;&gt;</div>
+          <h3>HTML5</h3>
+          <p>제목, 문단, 이미지처럼 페이지의 내용과 의미 있는 구조를 만들어요.</p>
+          <span class="tag">구조와 콘텐츠</span>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon" aria-hidden="true">✦</div>
+          <h3>CSS3</h3>
+          <p>색상, 글꼴, 배치와 애니메이션을 정해 페이지를 보기 좋게 꾸며요.</p>
+          <span class="tag">디자인과 레이아웃</span>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-icon" aria-hidden="true">JS</div>
+          <h3>JavaScript</h3>
+          <p>버튼 클릭에 반응하거나 화면 내용을 바꾸는 동작을 추가해요.</p>
+          <span class="tag">동작과 상호작용</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice-section" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="practice-title">이제 직접 눌러 보세요</h2>
+          <p>작은 실습으로 JavaScript의 이벤트와 DOM을 경험해요.</p>
+        </div>
+      </div>
+      <div class="practice-grid">
+        <article class="practice-card">
+          <h3>클릭 카운터</h3>
+          <p>버튼을 누르면 숫자가 바뀝니다. 화면 요소를 찾아 내용을 업데이트해요.</p>
+          <div class="counter-display">
+            <div>
+              <span class="counter-label">현재 숫자</span>
+              <output class="counter-number" id="count" aria-live="polite">0</output>
+            </div>
+            <div class="button-group" aria-label="카운터 조작">
+              <button class="button" id="decrease" type="button" aria-label="숫자 줄이기">−</button>
+              <button class="button" id="increase" type="button" aria-label="숫자 늘리기">+</button>
+              <button class="button" id="reset" type="button">초기화</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <h3>미니 퀴즈</h3>
+          <p>웹페이지의 구조를 담당하는 기술은 무엇일까요?</p>
+          <form id="quiz-form">
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="answer" value="css"> CSS3</label>
+              <label class="quiz-option"><input type="radio" name="answer" value="html"> HTML5</label>
+              <label class="quiz-option"><input type="radio" name="answer" value="js"> JavaScript</label>
+            </div>
+            <button class="button check-button" type="submit">정답 확인하기</button>
+            <p class="quiz-result" id="quiz-result" aria-live="polite"></p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-shell footer">
+    <p>작은 실험을 반복하며 나만의 웹페이지를 만들어 보세요.</p>
+  </footer>
+
+  <script>
+    const countOutput = document.querySelector("#count");
+    let count = 0;
+
+    document.querySelector("#increase").addEventListener("click", () => {
+      count += 1;
+      countOutput.value = count;
+    });
+
+    document.querySelector("#decrease").addEventListener("click", () => {
+      count -= 1;
+      countOutput.value = count;
+    });
+
+    document.querySelector("#reset").addEventListener("click", () => {
+      count = 0;
+      countOutput.value = count;
+    });
+
+    document.querySelector("#quiz-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+      const result = document.querySelector("#quiz-result");
+
+      if (!selectedAnswer) {
+        result.textContent = "답을 하나 선택해 주세요.";
+        result.className = "quiz-result error";
+        return;
+      }
+
+      const isCorrect = selectedAnswer.value === "html";
+      result.textContent = isCorrect
+        ? "정답이에요! HTML이 페이지의 구조를 만들어요."
+        : "아쉬워요. HTML5는 페이지의 구조를 담당해요.";
+      result.className = isCorrect ? "quiz-result success" : "quiz-result error";
+    });
+  </script>
+</body>
+</html>
