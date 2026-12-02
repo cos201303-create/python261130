@@ -15,8 +15,19 @@ cur.execute("insert into PhoneBook (name, phone) values('Alice', '010-1234-5678'
 # 입력 파라메터 처리
 cur.execute("insert into PhoneBook (name, phone) values(?, ?);", ('Bob', '010-9876-5432'))  
 
+# 여러건 입력
+datalist = [('tom', '010-1111-2222'), ('jerry', '010-3333-4444')]
+cur.executemany("insert into PhoneBook (name, phone) values(?, ?);", datalist)
+
 
 # 검색
 cur.execute("select * from PhoneBook;")
-for row in cur:
-    print(row)
+# for row in cur:
+#     print(row)
+
+print("---fetchone()---")
+print(cur.fetchone())  # 한건만 가져오기
+print("---fetchmany()---")
+print(cur.fetchmany(2))  # 여러건 가져오기
+print("---fetchall()---")
+print(cur.fetchall())  # 전체 가져오기
