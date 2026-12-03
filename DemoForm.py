@@ -15,7 +15,7 @@ class DemoForm(QDialog, form_class):
         self.setupUi(self)
         self.label.setText("첫번째 PyQt화면을 출력")
 
-# 직접 모듈을 실행한 경우
+# 직접 모듈을 실행한
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = DemoForm()
